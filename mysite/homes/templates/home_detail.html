@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ home.title }} - Airbnb</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif; }
+        body { background: #f7f7f7; margin: 0; padding: 0; }
+        .navbar-custom { background: white; border-bottom: 1px solid #e0e0e0; padding: 10px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .back-btn { color: #222; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; padding: 8px 12px; border-radius: 8px; transition: background 0.2s; }
+        .back-btn:hover { background: #f0f0f0; }
+        .detail-container { background: white; padding: 40px 0; }
+        .detail-image { width: 100%; max-width: 800px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .detail-title { font-size: 32px; font-weight: bold; color: #222; margin-bottom: 15px; }
+        .detail-info { display: flex; gap: 30px; margin-bottom: 30px; align-items: center; flex-wrap: wrap; }
+        .info-item { display: flex; align-items: center; gap: 10px; }
+        .info-label { font-size: 15px; color: #717171; }
+        .info-value { font-size: 15px; color: #222; font-weight: 600; }
+        .divider { border-top: 1px solid #e0e0e0; margin: 30px 0; }
+        .detail-section { margin-bottom: 30px; }
+        .section-heading { font-size: 18px; font-weight: 600; color: #222; margin-bottom: 12px; }
+        .section-text { font-size: 15px; color: #717171; line-height: 1.6; }
+        .reserve-box { background: white; border: 1px solid #ddd; border-radius: 12px; padding: 24px; position: sticky; top: 100px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .reserve-price { font-size: 28px; font-weight: bold; color: #222; margin-bottom: 15px; }
+        .reserve-btn { width: 100%; background: #ff385c; color: white; border: none; padding: 12px 0; border-radius: 8px; font-weight: 600; font-size: 16px; cursor: pointer; transition: background 0.2s; }
+        .reserve-btn:hover { background: #ff1744; }
+    </style>
+</head>
+<body>
+    <nav class="navbar-custom">
+        <div class="container-lg">
+            <a href="{% url 'home' %}" class="back-btn">
+                <i class="bi bi-arrow-left"></i> Back
+            </a>
+        </div>
+    </nav>
+    
+    <div class="detail-container">
+        <div class="container-lg">
+            <div class="row">
+                <div class="col-lg-8">
+                    {% if home.image %}
+                        <img src="{{ home.image.url }}" alt="{{ home.title }}" class="detail-image">
+                    {% else %}
+                        <img src="https://via.placeholder.com/800x600?text=No+Image" alt="{{ home.title }}" class="detail-image">
+                    {% endif %}
+                    
+                    <h1 class="detail-title">{{ home.title }}</h1>
+                    
+                    <div class="detail-info">
+                        <div class="info-item">
+                            <span class="info-label"><i class="bi bi-geo-alt"></i> Location:</span>
+                            <span class="info-value">{{ home.city }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="bi bi-star-fill" style="color: #fdbf00;"></i> Rating:</span>
+                            <span class="info-value">{{ home.rating }}/5</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="bi bi-currency-dollar"></i> Price:</span>
+                            <span class="info-value">${{ home.price }} per night</span>
+                        </div>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="detail-section">
+                        <div class="section-heading">About this home</div>
+                        <p class="section-text">
+                            This beautiful property in {{ home.city }} is the perfect destination for your next getaway. 
+                            Enjoy comfort and convenience with excellent amenities and a welcoming atmosphere.
+                        </p>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="detail-section">
+                        <div class="section-heading">Amenities</div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="info-item mb-3">
+                                    <i class="bi bi-wifi" style="font-size: 20px;"></i>
+                                    <span class="section-text">Free WiFi</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-item mb-3">
+                                    <i class="bi bi-tv" style="font-size: 20px;"></i>
+                                    <span class="section-text">TV</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-item mb-3">
+                                    <i class="bi bi-cup-hot" style="font-size: 20px;"></i>
+                                    <span class="section-text">Kitchen</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-item mb-3">
+                                    <i class="bi bi-door-closed" style="font-size: 20px;"></i>
+                                    <span class="section-text">Air Conditioning</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="reserve-box">
+                        <div class="reserve-price">${{ home.price }}<span style="font-size: 16px; color: #717171;"> /night</span></div>
+                        <button class="reserve-btn">Reserve</button>
+                        <p style="text-align: center; color: #717171; font-size: 12px; margin-top: 10px;">
+                            You won't be charged yet
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
